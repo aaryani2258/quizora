@@ -1,0 +1,328 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="QUIZORA - Interactive quizzes for aptitude, web development, Python, Java and AI.">
+  <title>QUIZORA | Learn. Practice. Level Up.</title>
+
+  <link rel="stylesheet" href="style.css">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+  <!-- Navigation -->
+  <header class="navbar">
+    <a href="#" class="logo">
+      <span class="logo-icon">Q</span>
+      QUIZ<span>ORA</span>
+    </a>
+
+    <nav class="nav-links">
+      <a href="#home">Home</a>
+      <a href="#categories">Categories</a>
+      <a href="#about">About</a>
+    </nav>
+
+    <div class="nav-label">YOUR KNOWLEDGE HUB</div>
+  </header>
+
+  <main>
+
+    <!-- Welcome Section -->
+    <section class="welcome-screen" id="welcomeScreen">
+      <div class="welcome-content">
+
+        <div class="hero-icon">✦</div>
+
+        <p class="eyebrow">WELCOME TO QUIZORA</p>
+
+        <h1>
+          Learn. Practice.<br>
+          <span>Level Up.</span>
+        </h1>
+
+        <p class="intro">
+          Your one-stop destination for aptitude, programming and
+          artificial intelligence quizzes. Choose a subject, challenge
+          yourself and discover your potential.
+        </p>
+
+        <div class="welcome-stats">
+          <div>
+            <strong>05</strong>
+            <span>Categories</span>
+          </div>
+
+          <div>
+            <strong>25</strong>
+            <span>Questions</span>
+          </div>
+
+          <div>
+            <strong>250</strong>
+            <span>Max Points</span>
+          </div>
+        </div>
+
+        <button class="primary-button" id="startButton">
+          Explore Quizzes <span>→</span>
+        </button>
+
+        <p class="small-note">Every question is an opportunity to grow.</p>
+
+      </div>
+
+      <div class="hero-decoration">
+        <div class="hero-orbit orbit-one"></div>
+        <div class="hero-orbit orbit-two"></div>
+
+        <div class="hero-center">
+          <span>Q</span>
+          <small>THINK SMARTER</small>
+        </div>
+
+        <div class="floating-card card-one">🧠 APTITUDE</div>
+        <div class="floating-card card-two">🤖 AI & ML</div>
+        <div class="floating-card card-three">💻 CODING</div>
+      </div>
+    </section>
+
+    <!-- Category Section -->
+    <section class="category-screen hidden" id="categoryScreen">
+
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">CHOOSE YOUR CHALLENGE</p>
+          <h2>Explore <span>categories.</span></h2>
+          <p class="muted">
+            Select a subject and start testing your knowledge.
+          </p>
+        </div>
+
+        <div class="category-count">
+          <strong>05</strong>
+          <span>Available categories</span>
+        </div>
+      </div>
+
+      <div class="category-grid">
+
+        <button class="subject-card" data-category="aptitude">
+          <span class="subject-icon">🧠</span>
+          <span class="subject-title">Aptitude</span>
+          <span class="subject-description">
+            Numerical ability, logical reasoning and problem-solving.
+          </span>
+          <span class="subject-bottom">
+            05 QUESTIONS <span>↗</span>
+          </span>
+        </button>
+
+        <button class="subject-card" data-category="web">
+          <span class="subject-icon">🌐</span>
+          <span class="subject-title">Web Development</span>
+          <span class="subject-description">
+            HTML, CSS, JavaScript and web fundamentals.
+          </span>
+          <span class="subject-bottom">
+            05 QUESTIONS <span>↗</span>
+          </span>
+        </button>
+
+        <button class="subject-card" data-category="python">
+          <span class="subject-icon">🐍</span>
+          <span class="subject-title">Python</span>
+          <span class="subject-description">
+            Python syntax, data types, functions and programming.
+          </span>
+          <span class="subject-bottom">
+            05 QUESTIONS <span>↗</span>
+          </span>
+        </button>
+
+        <button class="subject-card" data-category="java">
+          <span class="subject-icon">☕</span>
+          <span class="subject-title">Java</span>
+          <span class="subject-description">
+            Object-oriented programming and Java fundamentals.
+          </span>
+          <span class="subject-bottom">
+            05 QUESTIONS <span>↗</span>
+          </span>
+        </button>
+
+        <button class="subject-card ai-card" data-category="ai">
+          <span class="subject-icon">🤖</span>
+          <span class="subject-title">Artificial Intelligence</span>
+          <span class="subject-description">
+            AI fundamentals, machine learning, deep learning and neural networks.
+          </span>
+          <span class="subject-bottom">
+            05 QUESTIONS <span>↗</span>
+          </span>
+        </button>
+
+      </div>
+
+      <button class="back-button" id="backHome">
+        ← Back to Home
+      </button>
+
+    </section>
+
+    <!-- Quiz Section -->
+    <section class="quiz-screen hidden" id="quizScreen">
+
+      <div class="quiz-header">
+        <div>
+          <p class="eyebrow" id="quizCategory">KNOWLEDGE CHALLENGE</p>
+          <h2>Let's get started.</h2>
+        </div>
+
+        <button class="exit-button" id="exitQuiz">✕ Exit Quiz</button>
+      </div>
+
+      <div class="quiz-progress">
+        <div class="progress-info">
+          <span>YOUR PROGRESS</span>
+          <span id="progressPercent">20%</span>
+        </div>
+
+        <div class="progress-track">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+      </div>
+
+      <div class="question-card">
+
+        <div class="question-meta">
+          <span>QUESTION <strong id="questionNumber">01</strong></span>
+          <span class="points-label">✦ 10 POINTS</span>
+        </div>
+
+        <h2 id="questionText">Question appears here</h2>
+
+        <div class="options-grid" id="optionsContainer"></div>
+
+        <div class="feedback hidden" id="feedback"></div>
+
+        <div class="quiz-actions">
+          <span id="answeredText">Choose your answer</span>
+
+          <button class="primary-button next-button" id="nextButton" disabled>
+            Next Question <span>→</span>
+          </button>
+        </div>
+
+      </div>
+
+      <div class="quiz-footer">
+        <span>✦ THINK. ANSWER. LEARN.</span>
+        <span id="liveScore">SCORE: 0</span>
+      </div>
+
+    </section>
+
+    <!-- Results Section -->
+    <section class="result-screen hidden" id="resultScreen">
+
+      <div class="result-icon" id="resultIcon">🏆</div>
+
+      <p class="eyebrow">QUIZ COMPLETED</p>
+
+      <h1 id="resultHeading">Amazing Work!</h1>
+
+      <p class="result-description" id="resultDescription"></p>
+
+      <p class="result-category" id="resultCategory"></p>
+
+      <div class="score-card">
+
+        <p>YOUR FINAL SCORE</p>
+
+        <div class="score-number">
+          <span id="finalScore">0</span>
+          <small id="maximumScore">/50</small>
+        </div>
+
+        <div class="score-track">
+          <div class="score-fill" id="scoreFill"></div>
+        </div>
+
+        <strong id="scorePercentage">0% Accuracy</strong>
+
+      </div>
+
+      <div class="result-stats">
+
+        <div>
+          <strong id="correctCount">0</strong>
+          <span>Correct</span>
+        </div>
+
+        <div>
+          <strong id="wrongCount">0</strong>
+          <span>Incorrect</span>
+        </div>
+
+        <div>
+          <strong id="totalAnswered">5</strong>
+          <span>Attempted</span>
+        </div>
+
+      </div>
+
+      <div class="result-buttons">
+
+        <button class="primary-button" id="restartButton">
+          Try Again <span>↻</span>
+        </button>
+
+        <button class="secondary-button" id="categoriesButton">
+          Other Categories
+        </button>
+
+      </div>
+
+    </section>
+
+    <!-- About Section -->
+    <section class="about-section" id="about">
+      <div class="about-icon">✦</div>
+
+      <div>
+        <p class="eyebrow">ABOUT QUIZORA</p>
+        <h2>Knowledge is your <span>superpower.</span></h2>
+        <p>
+          QUIZORA is an interactive learning platform designed to make
+          practising technical skills and aptitude enjoyable.
+          Learn at your own pace, test your understanding and improve
+          with every attempt.
+        </p>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <a href="#" class="logo">
+      <span class="logo-icon">Q</span>
+      QUIZ<span>ORA</span>
+    </a>
+
+    <p>© 2026 QUIZORA. Learn something new every day.</p>
+
+    <a href="#home">Back to top ↑</a>
+  </footer>
+
+  <script src="script.js"></script>
+
+</body>
+</html>
